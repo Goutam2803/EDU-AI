@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>EduAI</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="script.js"></script>
+</head>
+
+<body class="dark">
+  <div class="container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <h1>EduAI</h1>
+        <button class="toggle" onclick="toggleTheme()">🌙 / ☀️</button>
+      </div>
+
+      <p class="tagline">AI-powered learning</p>
+
+      <div class="sidebar-section">
+        <label>📄 Upload PDF</label>
+        <input type="file" id="pdfFile" accept="application/pdf" />
+        <button onclick="uploadPDF()">Upload</button>
+        <p id="uploadStatus" class="status"></p>
+      </div>
+
+      <div class="sidebar-section">
+        <h4>🕘 History</h4>
+        <ul id="historyList"></ul>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <!-- ASK -->
+      <section class="card">
+        <h3>Ask a question</h3>
+
+        <div class="ask-row">
+          <input
+            id="questionInput"
+            type="text"
+            placeholder="Ask from the document…"
+          />
+          <button onclick="askQuestion()">Ask</button>
+        </div>
+
+        <div id="answerBox" class="chat ai hidden"></div>
+      </section>
+
+      <!-- QUIZ -->
+      <section class="card">
+        <h3>Quiz</h3>
+
+        <button class="secondary" onclick="startQuiz()">Generate Quiz</button>
+
+        <div id="quizLoader" class="loader hidden">
+          Generating quiz…
+        </div>
+
+        <div class="progress hidden">
+          <div id="progressBar"></div>
+        </div>
+
+        <form id="quizForm"></form>
+
+        <button
+          id="submitQuizBtn"
+          class="primary hidden"
+          onclick="submitQuiz(event)"
+        >
+          Submit Quiz
+        </button>
+
+        <div id="scoreBox"></div>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>
